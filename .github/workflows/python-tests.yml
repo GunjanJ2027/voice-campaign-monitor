@@ -1,0 +1,25 @@
+name: Python tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run unit tests
+        run: python -m unittest -v
+      - name: Run sample campaign report
+        run: python campaign_monitor.py --input data/sample_calls.csv --output reports
+      - name: Upload generated reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: campaign-monitor-reports
+          path: reports/
